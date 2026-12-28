@@ -1,0 +1,20 @@
+- name: Create the exporters folder
+  ansible.builtin.file:
+    path: /opt/exporters
+    state: directory
+    mode: "0755"
+
+- name: Copy the exporters Compose file
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/monitoring/exporters.yml"
+    dest: /opt/exporters/docker-compose.yml
+    mode: "0644"
+
+- name: Start the server and container exporters
+  ansible.builtin.command:
+    cmd: docker compose up --detach
+    chdir: /opt/exporters
+  environment:
+    METRICS_BIND: "{{ private_ip }}"
+  register: exporters_result
+  changed_when: "'Started' in exporters_result.stderr"

@@ -1,0 +1,2 @@
+# Kept apart: Pylenium needs an older pytest than the other two suites.
+pyleniumio==1.21.0

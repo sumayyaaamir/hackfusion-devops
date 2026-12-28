@@ -1,0 +1,7 @@
+{
+  "driver": {
+    "browser": "chrome",
+    "wait_time": 10,
+    "options": ["headless=new", "no-sandbox", "disable-dev-shm-usage"]
+  }
+}

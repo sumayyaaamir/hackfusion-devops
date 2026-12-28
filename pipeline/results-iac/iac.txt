@@ -1,0 +1,61 @@
+== Terraform: Oracle Cloud
+Unable to find image 'hashicorp/terraform:1.13' locally
+1.13: Pulling from hashicorp/terraform
+63d36825ec9a: Pulling fs layer
+718dcdd1dcf9: Pulling fs layer
+22b245f317d8: Pulling fs layer
+fab2d15afeeb: Pulling fs layer
+22b245f317d8: Verifying Checksum
+22b245f317d8: Download complete
+63d36825ec9a: Verifying Checksum
+63d36825ec9a: Download complete
+718dcdd1dcf9: Verifying Checksum
+718dcdd1dcf9: Download complete
+63d36825ec9a: Pull complete
+fab2d15afeeb: Download complete
+718dcdd1dcf9: Pull complete
+22b245f317d8: Pull complete
+fab2d15afeeb: Pull complete
+Digest: sha256:6bbb82d575aa7bd4f0a2c6e3a0838ab9590426c08a71d7a2783643f01004d356
+Status: Downloaded newer image for hashicorp/terraform:1.13
+Success! The configuration is valid.
+
+== Terraform: AWS, planned against a mocked account
+Success! The configuration is valid.
+
+tests/plan.tftest.hcl... in progress
+  run "plan"... pass
+tests/plan.tftest.hcl... tearing down
+tests/plan.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+== Ansible
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+95e67d9a68c4: Pulling fs layer
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Pulling fs layer
+4eff9693f143: Waiting
+44740977dfa3: Verifying Checksum
+44740977dfa3: Download complete
+6412bac4b93d: Verifying Checksum
+6412bac4b93d: Download complete
+95e67d9a68c4: Verifying Checksum
+95e67d9a68c4: Download complete
+4eff9693f143: Verifying Checksum
+4eff9693f143: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+6412bac4b93d: Pull complete
+4eff9693f143: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+
+playbook: site.yml
+WARNING  /usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+WARNING  /usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17 CryptographyDeprecationWarning DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+
+Passed: 0 failure(s), 0 warning(s) in 7 files processed of 7 encountered. Last profile that met the validation criteria was 'production'.

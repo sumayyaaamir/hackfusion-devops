@@ -1,0 +1,37 @@
+$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   44s   v1.37.0
+
+$ kubectl -n hackfusion get deployments,services,hpa
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    2/2     2            2           14s
+deployment.apps/database   1/1     1            1           15s
+deployment.apps/frontend   2/2     2            2           14s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.97.147.3     <none>        5000/TCP       14s
+service/database   ClusterIP   10.105.33.173   <none>        5432/TCP       15s
+service/frontend   NodePort    10.111.51.232   <none>        80:30080/TCP   14s
+
+NAME                                          REFERENCE            TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend   Deployment/backend   cpu: <unknown>/70%   2         6         2          14s
+
+$ kubectl -n hackfusion get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+backend-c7c4755b8-lnkxg     1/1     Running   0          14s   10.244.0.7    minikube   <none>           <none>
+backend-c7c4755b8-xhqx7     1/1     Running   0          14s   10.244.0.6    minikube   <none>           <none>
+database-67679d9dcb-8dpkm   1/1     Running   0          15s   10.244.0.8    minikube   <none>           <none>
+frontend-6d5d9595b8-7sgtk   1/1     Running   0          13s   10.244.0.10   minikube   <none>           <none>
+frontend-6d5d9595b8-qqvk8   1/1     Running   0          14s   10.244.0.9    minikube   <none>           <none>
+
+$ kubectl -n hackfusion get configmaps,secrets,pvc
+NAME                         DATA   AGE
+configmap/app-config         6      16s
+configmap/kube-root-ca.crt   1      16s
+
+NAME                 TYPE     DATA   AGE
+secret/app-secrets   Opaque   3      15s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/database-data   Bound    pvc-7d0cdb9a-9524-4a42-92e9-19eda437854d   1Gi        RWO            standard       <unset>                 15s
+

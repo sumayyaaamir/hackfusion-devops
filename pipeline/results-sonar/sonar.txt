@@ -1,0 +1,154 @@
+07:05:32.597 WARN  Property 'sonar.working.directory' with value '/tmp/.scannerwork' is overridden with value '/tmp/sonar-work'
+07:05:32.600 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+07:05:32.600 INFO  Project root configuration file: /usr/src/sonar-project.properties
+07:05:32.609 INFO  SonarScanner CLI 8.5.0.16571
+07:05:32.613 INFO  Linux 7.0.0-1020-azure amd64
+07:05:33.237 INFO  Communicating with SonarQube Community Build 26.12.0.136340
+07:05:33.238 INFO  JRE provisioning: os[linux], arch[x86_64]
+07:05:34.789 INFO  Starting SonarScanner Engine...
+07:05:34.789 INFO  Java 21.0.13.1 Eclipse Adoptium (64-bit)
+07:05:35.359 INFO  Load global settings
+07:05:35.448 INFO  Load global settings (done) | time=89ms
+07:05:35.455 INFO  Server id: 147B411E-AaK7d1JWe0MtTpSiX0BP
+07:05:35.686 INFO  Loading required plugins
+07:05:35.687 INFO  Load plugins index
+07:05:35.741 INFO  Load plugins index (done) | time=52ms
+07:05:35.743 INFO  Load/download plugins
+07:05:35.969 INFO  Load/download plugins (done) | time=228ms
+07:05:36.173 INFO  Load project settings for component key: 'hackfusion'
+07:05:36.209 INFO  Load project settings for component key: 'hackfusion' (done) | time=35ms
+07:05:36.231 INFO  Process project properties
+07:05:36.247 INFO  Process project properties (done) | time=15ms
+07:05:36.255 INFO  Project key: hackfusion
+07:05:36.255 INFO  Base dir: /usr/src
+07:05:36.255 INFO  Working dir: /tmp/sonar-work
+07:05:36.341 INFO  Load quality profiles
+07:05:36.413 INFO  Load quality profiles (done) | time=73ms
+07:05:36.433 INFO  Load active rules
+07:05:36.673 INFO  Load active rules (done) | time=242ms
+07:05:36.680 INFO  Load analysis cache
+07:05:36.702 INFO  Load analysis cache (404) | time=22ms
+07:05:36.822 INFO  Preprocessing files...
+07:05:36.870 INFO  7 languages detected in 45 preprocessed files (done) | time=47ms
+07:05:36.873 INFO  0 files ignored because of inclusion/exclusion patterns
+07:05:36.873 INFO  1 directory skipped because of exclusion patterns (content not counted)
+07:05:36.873 INFO  Loading plugins for detected languages
+07:05:36.877 INFO  Load/download plugins
+07:05:38.228 INFO  Load/download plugins (done) | time=1352ms
+07:05:38.366 INFO  Load project repositories
+07:05:38.448 INFO  Load project repositories (done) | time=81ms
+07:05:38.479 INFO  Indexing files...
+07:05:38.480 INFO  Project configuration:
+07:05:38.485 INFO    Excluded sources: backend/tests/**, **/.terraform/**
+07:05:38.485 INFO    Excluded sources for coverage: frontend/**
+07:05:38.503 INFO  45 files indexed (done) | time=23ms
+07:05:38.505 INFO  Quality profile for css: Sonar way core
+07:05:38.506 INFO  Quality profile for docker: Sonar way core
+07:05:38.509 INFO  Quality profile for js: Sonar way core
+07:05:38.509 INFO  Quality profile for py: Sonar way core
+07:05:38.509 INFO  Quality profile for terraform: Sonar way core
+07:05:38.509 INFO  Quality profile for web: Sonar way core
+07:05:38.509 INFO  Quality profile for yaml: Sonar way comprehensive
+07:05:38.512 INFO  ------------- Run sensors on module HackFusion
+07:05:38.536 INFO  Load metrics repository
+07:05:38.565 INFO  Load metrics repository (done) | time=26ms
+07:05:39.153 INFO  Reflections took 53 ms to scan 1 urls, producing 30 keys and 313 values
+07:05:39.226 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+07:05:39.242 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=15ms
+07:05:39.242 INFO  Sensor IaC Terraform Sensor [iac]
+07:05:39.299 INFO  10 source files to be analyzed
+07:05:39.441 INFO  10/10 source files have been analyzed
+07:05:39.442 INFO  Sensor IaC Terraform Sensor [iac] (done) | time=199ms
+07:05:39.442 INFO  Sensor IaC TFLint report Sensor [iac]
+07:05:39.442 INFO  Sensor IaC TFLint report Sensor [iac] (done) | time=0ms
+07:05:39.443 INFO  Sensor IaC CloudFormation Sensor [iac]
+07:05:39.444 INFO  There are no files to be analyzed for the CloudFormation language
+07:05:39.444 INFO  Sensor IaC CloudFormation Sensor [iac] (done) | time=0ms
+07:05:39.445 INFO  Sensor IaC cfn-lint report Sensor [iac]
+07:05:39.448 INFO  Sensor IaC cfn-lint report Sensor [iac] (done) | time=2ms
+07:05:39.451 INFO  Sensor IaC Kustomization Sensor [iac]
+07:05:39.451 INFO  Sensor IaC Kustomization Sensor [iac] (done) | time=0ms
+07:05:39.452 INFO  Sensor IaC hadolint report Sensor [iac]
+07:05:39.452 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+07:05:39.453 INFO  Sensor Java Config Sensor [iac]
+07:05:39.454 INFO  There are no files to be analyzed for the Java language
+07:05:39.455 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+07:05:39.455 INFO  Sensor IaC Docker Sensor [iac]
+07:05:39.486 INFO  3 source files to be analyzed
+07:05:39.553 INFO  3/3 source files have been analyzed
+07:05:39.556 INFO  Sensor IaC Docker Sensor [iac] (done) | time=106ms
+07:05:39.556 INFO  Sensor Python Sensor [python]
+07:05:39.720 INFO  Starting global symbols computation
+07:05:39.726 INFO  4 source files to be analyzed
+07:05:40.109 INFO  4/4 source files have been analyzed
+07:05:40.110 INFO  Finished step global symbols computation in 386ms
+07:05:40.127 INFO  Starting rules execution
+07:05:40.127 INFO  4 source files to be analyzed
+07:05:40.739 INFO  4/4 source files have been analyzed
+07:05:40.741 INFO  Finished step rules execution in 611ms
+07:05:40.743 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 4 files. These files were not parsed.
+07:05:40.744 INFO  Sensor Python Sensor [python] (done) | time=1187ms
+07:05:40.747 INFO  Sensor Cobertura Sensor for Python coverage [python]
+07:05:40.750 INFO  Python test coverage
+07:05:40.752 INFO  Parsing report '/usr/src/coverage.xml'
+07:05:40.796 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=50ms
+07:05:40.796 INFO  Sensor PythonXUnitSensor [python]
+07:05:40.798 INFO  Sensor PythonXUnitSensor [python] (done) | time=4ms
+07:05:40.798 INFO  Sensor Python Dependency Sensor [python]
+07:05:40.803 INFO  Sensor Python Dependency Sensor [python] (done) | time=5ms
+07:05:40.804 INFO  Sensor HTML [web]
+07:05:40.896 INFO  Sensor HTML [web] (done) | time=91ms
+07:05:40.897 INFO  Sensor IaC Kubernetes Sensor [iac]
+07:05:40.955 INFO  6 source files to be parsed
+07:05:40.992 INFO  6/6 source files have been parsed
+07:05:40.994 INFO  6 source files to be analyzed
+07:05:41.012 INFO  6/6 source files have been analyzed
+07:05:41.014 INFO  6 source files to be checked
+07:05:41.031 INFO  6/6 source files have been checked
+07:05:41.033 INFO  Sensor IaC Kubernetes Sensor [iac] (done) | time=134ms
+07:05:41.035 INFO  Sensor TextAndSecretsSensor [text]
+07:05:41.052 INFO  Available processors: 4
+07:05:41.053 INFO  Using 4 threads for analysis.
+07:05:41.286 INFO  Start fetching files for the text and secrets analysis
+07:05:41.292 INFO  Using Git CLI to retrieve dirty files
+07:05:41.301 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+07:05:41.303 INFO  Starting the text and secrets analysis
+07:05:41.305 INFO  38 source files to be analyzed for the text and secrets analysis
+07:05:41.376 INFO  38/38 source files have been analyzed for the text and secrets analysis
+07:05:41.378 INFO  Sensor TextAndSecretsSensor [text] (done) | time=346ms
+07:05:41.380 INFO  ------------- Run sensors on project
+07:05:41.541 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+07:05:41.769 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+07:05:41.769 INFO  Deploy location /tmp/sonar-home/js/node-runtime, tagetRuntime: /tmp/sonar-home/js/node-runtime/node,  version: /tmp/sonar-home/js/node-runtime/version.txt
+07:05:43.752 INFO  Using embedded Node.js runtime.
+07:05:43.752 INFO  Using Node.js executable: '/tmp/sonar-home/js/node-runtime/node'.
+07:05:45.371 INFO  Memory configuration: OS (15983 MB), Node.js (4288 MB).
+07:05:45.380 INFO  gRPC analyze-project server listening on 127.0.0.1:45979
+07:05:45.493 INFO  Plugin version: [14.6.0.46571]
+07:05:47.027 INFO  Found 0 tsconfig.json file(s): []
+07:05:47.835 INFO  12 source files to be analyzed
+07:05:47.835 INFO  Analyzing 6 file(s) using default options [lib: lib.esnext.d.ts, lib.dom.d.ts]
+07:05:47.835 INFO  12/12 source files have been analyzed
+07:05:47.845 INFO  Hit the cache for 0 out of 11
+07:05:47.846 INFO  Miss the cache for 11 out of 11: ANALYSIS_MODE_INELIGIBLE [11/11]
+07:05:47.847 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=6304ms
+07:05:47.850 INFO  Sensor IaC Project Sensor [iac]
+07:05:47.851 INFO  Sensor IaC Project Sensor [iac] (done) | time=0ms
+07:05:47.851 INFO  Sensor Zero Coverage Sensor
+07:05:47.851 INFO  Sensor Zero Coverage Sensor (done) | time=0ms
+07:05:47.851 INFO  ------------- Gather SCA dependencies on project
+07:05:47.858 INFO  Dependency analysis skipped
+07:05:47.863 INFO  SCM Publisher is disabled
+07:05:47.867 INFO  CPD Executor 4 files had no CPD blocks
+07:05:47.867 INFO  CPD Executor Calculating CPD for 10 files
+07:05:47.874 INFO  CPD Executor CPD calculation finished (done) | time=6ms
+07:05:47.950 INFO  Analysis report generated in 71ms, dir size=275.8 kB
+07:05:47.992 INFO  Analysis report compressed in 41ms, zip size=104.1 kB
+07:05:48.094 INFO  Analysis report uploaded in 101ms
+07:05:48.098 INFO  ------------- Check Quality Gate status
+07:05:48.098 INFO  Waiting for the analysis report to be processed (max 300s)
+07:05:53.159 INFO  QUALITY GATE STATUS: PASSED - View details on http://sonarqube:9000/dashboard?id=hackfusion
+07:05:53.305 INFO  Analysis total time: 18.481 s
+07:05:53.306 INFO  SonarScanner Engine completed successfully
+07:05:53.351 INFO  EXECUTION SUCCESS
+07:05:53.352 INFO  Total time: 20.753s

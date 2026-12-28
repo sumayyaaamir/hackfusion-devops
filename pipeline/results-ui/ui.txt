@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /tests
+plugins: playwright-0.10.0
+collecting ... collected 10 items
+
+playwright/test_portal.py::test_home_page_shows_tracks_and_schedule[chromium] PASSED [ 10%]
+playwright/test_portal.py::test_register_a_team[chromium] PASSED         [ 20%]
+playwright/test_portal.py::test_same_team_cannot_register_twice[chromium] PASSED [ 30%]
+playwright/test_portal.py::test_dashboard_needs_login[chromium] PASSED   [ 40%]
+playwright/test_portal.py::test_wrong_password_is_refused[chromium] PASSED [ 50%]
+playwright/test_portal.py::test_login_shows_registered_team[chromium] PASSED [ 60%]
+playwright/test_portal.py::test_remove_a_team[chromium] PASSED           [ 70%]
+playwright/test_portal.py::test_logout_ends_the_session[chromium] PASSED [ 80%]
+playwright/test_portal.py::test_status_page_shows_three_healthy_tiers[chromium] PASSED [ 90%]
+playwright/test_portal.py::test_team_name_is_shown_as_text_not_html[chromium] PASSED [100%]
+
+----------------- generated xml file: /results/playwright.xml ------------------
+============================== 10 passed in 2.94s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /tests
+plugins: playwright-0.10.0
+collecting ... collected 2 items
+
+selenium/test_portal_selenium.py::test_register_login_and_view_list PASSED [ 50%]
+selenium/test_portal_selenium.py::test_home_page_title PASSED            [100%]
+
+------------------ generated xml file: /results/selenium.xml -------------------
+============================== 2 passed in 2.84s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /opt/pylenium/bin/python
+rootdir: /tests/pylenium
+plugins: xdist-3.9.0, allure-pytest-2.16.2, Faker-23.3.0
+collecting ... collected 1 item
+
+test_portal_pylenium.py::test_home_page_leads_to_registration PASSED     [100%]
+
+------------------ generated xml file: /results/pylenium.xml -------------------
+============================== 1 passed in 1.01s ===============================

@@ -1,0 +1,15 @@
+$ kubectl -n hackfusion scale deployment/backend --replicas=4
+deployment.apps/backend scaled
+
+$ kubectl -n hackfusion rollout status deployment/backend --timeout=120s
+Waiting for deployment "backend" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 3 of 4 updated replicas are available...
+deployment "backend" successfully rolled out
+
+$ kubectl -n hackfusion get pods -l app=backend
+NAME                      READY   STATUS    RESTARTS   AGE
+backend-c7c4755b8-lnkxg   1/1     Running   0          17s
+backend-c7c4755b8-qkqcw   1/1     Running   0          2s
+backend-c7c4755b8-tpttf   1/1     Running   0          2s
+backend-c7c4755b8-xhqx7   1/1     Running   0          17s
+

@@ -1,0 +1,40 @@
+groups:
+  - name: hackfusion
+    rules:
+      - alert: AppDown
+        expr: up{job="backend"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: The HackFusion backend is not answering
+          description: Prometheus could not reach {{ $labels.instance }} for 30 seconds.
+
+      - alert: DatabaseDown
+        expr: database_up == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: The backend cannot reach PostgreSQL
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(http_requests_total[5m])) > 0.05
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: More than 5% of requests are failing
+
+      - alert: HighCpu
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m]))) > 85
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: CPU use on {{ $labels.instance }} is above 85%
+
+      - alert: HighMemory
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Memory use on {{ $labels.instance }} is above 90%

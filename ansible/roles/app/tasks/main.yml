@@ -1,0 +1,50 @@
+- name: Create the application folder
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: deploy
+    mode: "0750"
+
+- name: Copy the Compose file
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/docker-compose.yml"
+    dest: "{{ app_dir }}/docker-compose.yml"
+    mode: "0640"
+  notify: Update the application
+
+- name: Write the settings and secrets
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ app_dir }}/.env"
+    owner: root
+    mode: "0600"
+  no_log: true
+  notify: Update the application
+
+- name: Install the update service and its timer
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop: [hackfusion-update.service, hackfusion-update.timer]
+  notify: Update the application
+
+- name: Apply changes before checking the site
+  ansible.builtin.meta: flush_handlers
+
+# Continuous deployment: the pipeline publishes new images only after every
+# check passes, and the server collects them within two minutes. No server
+# password or key has to be stored in GitHub.
+- name: Look for new images every two minutes
+  ansible.builtin.systemd_service:
+    name: hackfusion-update.timer
+    state: started
+    enabled: true
+
+- name: Wait until all three tiers are healthy
+  ansible.builtin.uri:
+    url: http://127.0.0.1/api/health
+  register: app_health
+  until: app_health.status == 200
+  retries: 30
+  delay: 5

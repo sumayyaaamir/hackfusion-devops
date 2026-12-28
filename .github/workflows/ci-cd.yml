@@ -1,0 +1,201 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main, dev, "feature/**"]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  TAG: ${{ github.sha }}
+
+jobs:
+  unit-tests:
+    name: 1. Unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/unit-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-unit
+          path: |
+            coverage.xml
+            test-results/
+
+  sonarqube:
+    name: 2. SonarQube code scan
+    needs: unit-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: results-unit
+      - run: ci/sonar.sh
+      - name: Save the SonarQube report as pictures
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p test-results/pictures
+          SONAR_PASSWORD=$(cat /tmp/sonar-password) ci/capture.sh sonar http://localhost:9000 test-results/pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-sonar
+          path: |
+            test-results/sonar.txt
+            test-results/pictures/
+
+  infrastructure:
+    name: 3. Terraform and Ansible checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/iac.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-iac
+          path: test-results/
+
+  build-and-scan:
+    name: 4. Build images and scan with Trivy
+    needs: unit-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/build.sh
+      - run: ci/trivy.sh
+      - name: Keep the scanned images for the next jobs
+        run: docker save hackfusion/{frontend,backend,database}:$TAG | gzip -1 > images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images
+          path: images.tar.gz
+          retention-days: 1
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-trivy
+          path: test-results/
+
+  ui-tests:
+    name: 5. Browser tests
+    needs: build-and-scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+      - run: docker load --input images.tar.gz
+      - run: ci/ui-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-ui
+          path: test-results/
+
+  publish:
+    name: 6. Push images to the registry
+    # Only code that is on main and passed every check gets published.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [sonarqube, infrastructure, ui-tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+      - run: docker load --input images.tar.gz
+      - name: Log in to the GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Push each image as this commit and as main
+        run: |
+          for tier in frontend backend database; do
+            for tag in "$TAG" main; do
+              docker tag "hackfusion/$tier:$TAG" "ghcr.io/${GITHUB_REPOSITORY,,}/$tier:$tag"
+              docker push --quiet "ghcr.io/${GITHUB_REPOSITORY,,}/$tier:$tag"
+            done
+          done
+
+  deploy-kubernetes:
+    name: 7. Deploy to Kubernetes (Minikube)
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Minikube
+        run: |
+          minikube start --driver=docker --cpus=2 --memory=5g
+          minikube addons enable metrics-server
+          minikube addons enable dashboard
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+      - name: Load the images into the cluster
+        run: |
+          gunzip images.tar.gz
+          minikube image load images.tar
+      - run: k8s/deploy.sh hackfusion "$TAG"
+      - name: Check the site through the Kubernetes service
+        run: curl --fail --silent --show-error --retry 10 --retry-all-errors "$(minikube ip):30080/api/health"
+      - run: ci/k8s-demo.sh
+      - name: Take pictures of the cluster and the site
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p test-results/pictures
+          ci/capture.sh page "http://$(minikube ip):30080/status" test-results/pictures/k8s-app-status.png
+          kubectl -n kubernetes-dashboard rollout status deployment/kubernetes-dashboard --timeout=120s
+          kubectl -n kubernetes-dashboard port-forward service/kubernetes-dashboard 9999:80 >/dev/null &
+          sleep 5
+          for view in deployment pod persistentvolumeclaim; do
+            ci/capture.sh page "http://localhost:9999/#/$view?namespace=hackfusion" "test-results/pictures/k8s-dashboard-$view.png" 8
+          done
+      - name: Show what went wrong
+        if: failure()
+        run: kubectl -n hackfusion describe pods; kubectl -n hackfusion logs --prefix --all-containers -l 'app in (backend,frontend,database)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-kubernetes
+          path: test-results/
+
+  report:
+    name: 8. Save results to the evidence branch
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [sonarqube, infrastructure, ui-tests, deploy-kubernetes]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: collected
+          pattern: results-*
+      - run: ci/save-evidence.sh pipeline collected
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

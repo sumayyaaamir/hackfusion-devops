@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull the latest HackFusion images and restart what changed
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory={{ app_dir }}
+ExecStart=/usr/bin/docker compose pull --quiet
+ExecStart=/usr/bin/docker compose up --detach --no-build --remove-orphans
+ExecStart=/usr/bin/docker image prune --force

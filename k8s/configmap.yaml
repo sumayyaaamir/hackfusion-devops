@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: hackfusion
+data:
+  DB_HOST: database
+  DB_PORT: "5432"
+  DB_NAME: hackfusion
+  DB_USER: hackfusion
+  ADMIN_USER: admin
+  # Nginx needs the full name because it does its own DNS lookups.
+  BACKEND_HOST: backend.hackfusion.svc.cluster.local:5000

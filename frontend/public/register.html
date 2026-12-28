@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register team | HackFusion 2026</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/js/register.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a class="brand" href="/">HackFusion 2026</a>
+    <a href="/">Home</a>
+    <a href="/register" aria-current="page">Register team</a>
+    <a href="/dashboard">Teams</a>
+    <a href="/status">System status</a>
+    <a href="/login" id="login-link">Log in</a>
+  </nav>
+  <main>
+    <h1>Register your team</h1>
+    <p>One entry per team. A team can have up to 5 members.</p>
+    <form id="register-form">
+      <label>Team name <input name="name" minlength="3" maxlength="60" required></label>
+      <label>Team lead's university email <input name="lead_email" type="email" autocomplete="email" required></label>
+      <label>Track
+        <select name="track" required>
+          <option>Cloud &amp; DevOps</option>
+          <option>Applied AI &amp; RAG</option>
+          <option>Cybersecurity</option>
+        </select>
+      </label>
+      <label>Number of members <input name="members" type="number" min="1" max="5" value="4" required></label>
+      <button class="btn" type="submit">Submit entry</button>
+      <p class="message" id="message" role="status"></p>
+    </form>
+  </main>
+  <footer>HackFusion 2026 Organizing Committee, Department of Computer Science</footer>
+</body>
+</html>

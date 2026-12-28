@@ -1,0 +1,7 @@
+{% set app = hostvars[groups['app'][0]].private_ip %}
+- targets: ["{{ app }}:5000"]
+  labels: {job: backend}
+- targets: ["{{ app }}:9100"]
+  labels: {job: node}
+- targets: ["{{ app }}:8081"]
+  labels: {job: containers}

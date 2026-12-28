@@ -1,0 +1,41 @@
+jenkins:
+  systemMessage: "HackFusion CI/CD"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: ${JENKINS_URL_PUBLIC:-http://localhost:8090/}
+
+jobs:
+  - script: |
+      pipelineJob('hackfusion') {
+        description('Build, test, scan and deploy the HackFusion portal')
+        properties {
+          pipelineTriggers {
+            triggers {
+              githubPush()
+              pollSCM { scmpoll_spec('H/5 * * * *') }
+            }
+          }
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${REPOSITORY_URL}') }
+                branch('${REPOSITORY_BRANCH:-main}')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

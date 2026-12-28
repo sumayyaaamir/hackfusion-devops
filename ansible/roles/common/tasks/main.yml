@@ -1,0 +1,34 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    name: [ca-certificates, curl, git]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the deploy user
+  ansible.builtin.user:
+    name: deploy
+    shell: /usr/sbin/nologin
+    system: true
+
+# The free servers have 1 GB of memory, so give them swap.
+- name: Create the swap file
+  ansible.builtin.command:
+    cmd: "{{ item }}"
+    creates: /var/lib/swapfile.ready
+  loop:
+    - fallocate -l 2G /swapfile
+    - chmod 600 /swapfile
+    - mkswap /swapfile
+    - touch /var/lib/swapfile.ready
+  when: not (skip_swap | default(false))
+
+- name: Turn on swap at boot
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    line: /swapfile none swap sw 0 0
+  when: not (skip_swap | default(false))
+
+- name: Turn on swap now
+  ansible.builtin.command: swapon -a
+  changed_when: false
+  when: not (skip_swap | default(false))

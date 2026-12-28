@@ -1,0 +1,59 @@
+# All three tiers. Only the frontend is published to users; the database is
+# reachable from the backend alone.
+name: hackfusion
+
+services:
+  database:
+    build: ./database
+    image: ${REGISTRY:-hackfusion}/database:${TAG:-local}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hackfusion
+      POSTGRES_USER: hackfusion
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?copy .env.example to .env first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U hackfusion -d hackfusion"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        APP_VERSION: ${TAG:-local}
+    image: ${REGISTRY:-hackfusion}/backend:${TAG:-local}
+    restart: unless-stopped
+    environment:
+      DB_HOST: database
+      DB_PASSWORD: ${DB_PASSWORD:?copy .env.example to .env first}
+      SECRET_KEY: ${SECRET_KEY:?copy .env.example to .env first}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?copy .env.example to .env first}
+    ports:
+      - "${METRICS_BIND:-127.0.0.1}:5000:5000"
+    networks: [web, data]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    image: ${REGISTRY:-hackfusion}/frontend:${TAG:-local}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    networks: [web]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  web:
+  data:
+
+volumes:
+  db-data:

@@ -1,4 +1,4 @@
-
+#!/usr/bin/env bash
 # Check the Terraform and Ansible code. No cloud account is needed.
 set -euo pipefail
 cd "$(dirname "$0")/.."

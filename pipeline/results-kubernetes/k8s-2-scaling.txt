@@ -7,9 +7,9 @@ Waiting for deployment "backend" rollout to finish: 3 of 4 updated replicas are 
 deployment "backend" successfully rolled out
 
 $ kubectl -n hackfusion get pods -l app=backend
-NAME                      READY   STATUS    RESTARTS   AGE
-backend-c7c4755b8-lnkxg   1/1     Running   0          17s
-backend-c7c4755b8-qkqcw   1/1     Running   0          2s
-backend-c7c4755b8-tpttf   1/1     Running   0          2s
-backend-c7c4755b8-xhqx7   1/1     Running   0          17s
+NAME                       READY   STATUS    RESTARTS   AGE
+backend-6d4cdbb46f-7x77r   1/1     Running   0          7s
+backend-6d4cdbb46f-bmfqt   1/1     Running   0          7s
+backend-6d4cdbb46f-rzw2b   1/1     Running   0          20s
+backend-6d4cdbb46f-skpn8   1/1     Running   0          20s
 

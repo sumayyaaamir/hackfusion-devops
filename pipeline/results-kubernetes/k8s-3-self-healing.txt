@@ -1,17 +1,17 @@
 # Crash the process inside one pod
-$ kubectl -n hackfusion exec backend-c7c4755b8-lnkxg -- python -c import os, signal; os.kill(1, signal.SIGTERM)
+$ kubectl -n hackfusion exec backend-6d4cdbb46f-7x77r -- python -c import os, signal; os.kill(1, signal.SIGTERM)
 
 # Kubernetes restarted it (see RESTARTS)
 $ kubectl -n hackfusion get pods -l app=backend
-NAME                      READY   STATUS    RESTARTS     AGE
-backend-c7c4755b8-lnkxg   1/1     Running   1 (4s ago)   21s
-backend-c7c4755b8-qkqcw   1/1     Running   0            6s
-backend-c7c4755b8-tpttf   1/1     Running   0            6s
-backend-c7c4755b8-xhqx7   1/1     Running   0            21s
+NAME                       READY   STATUS    RESTARTS     AGE
+backend-6d4cdbb46f-7x77r   1/1     Running   1 (3s ago)   10s
+backend-6d4cdbb46f-bmfqt   1/1     Running   0            10s
+backend-6d4cdbb46f-rzw2b   1/1     Running   0            23s
+backend-6d4cdbb46f-skpn8   1/1     Running   0            23s
 
 # Delete another pod completely
-$ kubectl -n hackfusion delete pod backend-c7c4755b8-qkqcw --wait=true
-pod "backend-c7c4755b8-qkqcw" deleted from hackfusion namespace
+$ kubectl -n hackfusion delete pod backend-6d4cdbb46f-bmfqt --wait=true
+pod "backend-6d4cdbb46f-bmfqt" deleted from hackfusion namespace
 
 $ kubectl -n hackfusion rollout status deployment/backend --timeout=120s
 Waiting for deployment "backend" rollout to finish: 3 of 4 updated replicas are available...
@@ -19,9 +19,9 @@ deployment "backend" successfully rolled out
 
 # A new pod took its place (see AGE)
 $ kubectl -n hackfusion get pods -l app=backend
-NAME                      READY   STATUS    RESTARTS      AGE
-backend-c7c4755b8-4j7mm   1/1     Running   0             6s
-backend-c7c4755b8-lnkxg   1/1     Running   1 (10s ago)   27s
-backend-c7c4755b8-tpttf   1/1     Running   0             12s
-backend-c7c4755b8-xhqx7   1/1     Running   0             27s
+NAME                       READY   STATUS    RESTARTS      AGE
+backend-6d4cdbb46f-7x77r   1/1     Running   1 (10s ago)   17s
+backend-6d4cdbb46f-hccwd   1/1     Running   0             6s
+backend-6d4cdbb46f-rzw2b   1/1     Running   0             30s
+backend-6d4cdbb46f-skpn8   1/1     Running   0             30s
 

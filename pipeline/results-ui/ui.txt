@@ -16,7 +16,7 @@ playwright/test_portal.py::test_status_page_shows_three_healthy_tiers[chromium] 
 playwright/test_portal.py::test_team_name_is_shown_as_text_not_html[chromium] PASSED [100%]
 
 ----------------- generated xml file: /results/playwright.xml ------------------
-============================== 10 passed in 2.94s ==============================
+============================== 10 passed in 2.85s ==============================
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
 rootdir: /tests
@@ -27,7 +27,7 @@ selenium/test_portal_selenium.py::test_register_login_and_view_list PASSED [ 50%
 selenium/test_portal_selenium.py::test_home_page_title PASSED            [100%]
 
 ------------------ generated xml file: /results/selenium.xml -------------------
-============================== 2 passed in 2.84s ===============================
+============================== 2 passed in 2.70s ===============================
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /opt/pylenium/bin/python
 rootdir: /tests/pylenium
@@ -37,4 +37,4 @@ collecting ... collected 1 item
 test_portal_pylenium.py::test_home_page_leads_to_registration PASSED     [100%]
 
 ------------------ generated xml file: /results/pylenium.xml -------------------
-============================== 1 passed in 1.01s ===============================
+============================== 1 passed in 0.72s ===============================

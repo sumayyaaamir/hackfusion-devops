@@ -1,4 +1,4 @@
 NAME                         IMAGE                                                          COMMAND                  SERVICE    CREATED          STATUS                    PORTS
-hackfusion-test-backend-1    hackfusion/backend:7fcff5b091278018226cfbe8c023203777096f66    "gunicorn --bind 0.0…"   backend    22 seconds ago   Up 16 seconds (healthy)   127.0.0.1:5000->5000/tcp
-hackfusion-test-database-1   hackfusion/database:7fcff5b091278018226cfbe8c023203777096f66   "docker-entrypoint.s…"   database   22 seconds ago   Up 22 seconds (healthy)   5432/tcp
-hackfusion-test-frontend-1   hackfusion/frontend:7fcff5b091278018226cfbe8c023203777096f66   "/docker-entrypoint.…"   frontend   22 seconds ago   Up 10 seconds (healthy)   0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+hackfusion-test-backend-1    hackfusion/backend:700fd968cb5f2aa4c4d9f68dbae0c96a198e8f3f    "gunicorn --bind 0.0…"   backend    22 seconds ago   Up 16 seconds (healthy)   127.0.0.1:5000->5000/tcp
+hackfusion-test-database-1   hackfusion/database:700fd968cb5f2aa4c4d9f68dbae0c96a198e8f3f   "docker-entrypoint.s…"   database   22 seconds ago   Up 21 seconds (healthy)   5432/tcp
+hackfusion-test-frontend-1   hackfusion/frontend:700fd968cb5f2aa4c4d9f68dbae0c96a198e8f3f   "/docker-entrypoint.…"   frontend   22 seconds ago   Up 10 seconds (healthy)   0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp

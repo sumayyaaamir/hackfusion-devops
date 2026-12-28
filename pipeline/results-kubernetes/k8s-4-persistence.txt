@@ -1,7 +1,7 @@
 # Save a row, delete the database pod, read the row again
 INSERT 0 1
 $ kubectl -n hackfusion delete pod -l app=database --wait=true
-pod "database-67679d9dcb-8dpkm" deleted from hackfusion namespace
+pod "database-7c746fffc-xq72q" deleted from hackfusion namespace
 
 $ kubectl -n hackfusion rollout status deployment/database --timeout=120s
 Waiting for deployment "database" rollout to finish: 0 of 1 updated replicas are available...

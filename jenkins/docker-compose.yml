@@ -1,0 +1,22 @@
+name: jenkins
+
+services:
+  jenkins:
+    build: .
+    image: hackfusion/jenkins:local
+    restart: unless-stopped
+    # The pipeline starts containers through the host's Docker.
+    user: root
+    environment:
+      CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD}
+      REPOSITORY_URL: ${REPOSITORY_URL:-https://github.com/sumayyaaamir/hackfusion-devops.git}
+      REPOSITORY_BRANCH: ${REPOSITORY_BRANCH:-main}
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      # Same path inside and outside, so containers started by the pipeline
+      # can mount the workspace.
+      - /var/jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock

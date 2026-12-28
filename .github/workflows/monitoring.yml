@@ -1,0 +1,25 @@
+# Deliberately not part of the CI/CD workflow: monitoring is tested, deployed
+# and run on its own, so a broken pipeline never takes it down.
+name: Monitoring check
+
+on:
+  push:
+    branches: [main]
+    paths: ["monitoring/**", "ci/monitoring-demo.sh", ".github/workflows/monitoring.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitoring:
+    name: Prometheus and Grafana
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/monitoring-demo.sh
+      - if: always()
+        run: ci/save-evidence.sh monitoring test-results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

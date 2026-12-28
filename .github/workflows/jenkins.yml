@@ -1,0 +1,23 @@
+name: Jenkins pipeline check
+
+on:
+  push:
+    branches: [main]
+    paths: ["Jenkinsfile", "jenkins/**", "ci/jenkins-demo.sh", ".github/workflows/jenkins.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  jenkins:
+    name: Run the Jenkinsfile in a real Jenkins
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/jenkins-demo.sh
+      - if: always()
+        run: ci/save-evidence.sh jenkins test-results
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

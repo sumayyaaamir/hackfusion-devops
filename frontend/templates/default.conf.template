@@ -1,0 +1,33 @@
+server {
+    listen 8080;
+    server_tokens off;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Look the backend up again when its address changes (restart, new pod).
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy same-origin always;
+    add_header Content-Security-Policy "default-src 'self'; frame-ancestors 'none'" always;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /api/ {
+        set $backend ${BACKEND_HOST};
+        proxy_pass http://$backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 15s;
+    }
+
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+}

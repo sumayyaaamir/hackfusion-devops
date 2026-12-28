@@ -13,7 +13,7 @@ jenkins:
 
 unclassified:
   location:
-    url: ${JENKINS_URL_PUBLIC:-http://localhost:8080/}
+    url: ${JENKINS_URL_PUBLIC:-http://localhost:8090/}
 
 jobs:
   - script: |

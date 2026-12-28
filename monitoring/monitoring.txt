@@ -1,0 +1,17 @@
+$ docker ps
+NAMES                       IMAGE                              STATUS
+monitoring-grafana-1        grafana/grafana:12.1.0             Up 4 minutes
+monitoring-prometheus-1     prom/prometheus:v3.5.0             Up 4 minutes
+exporters-cadvisor-1        gcr.io/cadvisor/cadvisor:v0.52.1   Up 4 minutes (healthy)
+exporters-node-exporter-1   prom/node-exporter:v1.9.1          Up 4 minutes
+hackfusion-frontend-1       hackfusion/frontend:local          Up 4 minutes (healthy)
+hackfusion-backend-1        hackfusion/backend:local           Up 4 minutes (healthy)
+hackfusion-database-1       hackfusion/database:local          Up 4 minutes (healthy)
+
+# Prometheus targets (1 = up)
+node         host.docker.internal:9100      1
+backend      host.docker.internal:5000      1
+containers   host.docker.internal:8081      1
+prometheus   localhost:9090                 1
+The AppDown alert fired
+The alert cleared after the backend came back

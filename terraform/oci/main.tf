@@ -64,6 +64,9 @@ resource "local_file" "inventory" {
   filename        = "${path.module}/../../ansible/inventory/oci.ini"
   file_permission = "0600"
   content = templatefile("${path.module}/inventory.tftpl", {
-    servers = oci_core_instance.server
+    servers = {
+      for name, server in oci_core_instance.server :
+      name => { public_ip = server.public_ip, private_ip = server.private_ip }
+    }
   })
 }

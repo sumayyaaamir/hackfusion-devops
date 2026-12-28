@@ -48,6 +48,6 @@ GATE
 fi
 
 docker run --rm --network "$network" -v "$PWD:/usr/src" --user "$(id -u):$(id -g)" \
-  -e SONAR_HOST_URL="$SONAR_HOST_URL" -e SONAR_TOKEN="$SONAR_TOKEN" -e SONAR_USER_HOME=/tmp/.sonar \
-  sonarsource/sonar-scanner-cli:12 -Dsonar.qualitygate.wait=true -Dsonar.working.directory=/tmp/.scannerwork \
+  -e SONAR_HOST_URL="$SONAR_HOST_URL" -e SONAR_TOKEN="$SONAR_TOKEN" -e SONAR_USER_HOME=/tmp/sonar-home \
+  sonarsource/sonar-scanner-cli:12 -Dsonar.qualitygate.wait=true -Dsonar.working.directory=/tmp/sonar-work \
   | tee test-results/sonar.txt

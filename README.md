@@ -61,7 +61,7 @@ them up. Nothing is configured by hand. These steps work as they are in Oracle
 Cloud Shell, which is already signed in.
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/hackfusion -N ''
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/hackfusion -N ''
 cd terraform/oci
 export TF_VAR_compartment_ocid="$OCI_TENANCY"
 export TF_VAR_ssh_public_key="$(cat ~/.ssh/hackfusion.pub)"

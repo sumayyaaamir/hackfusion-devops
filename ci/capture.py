@@ -51,9 +51,9 @@ def web(browser, url, target, seconds="4"):
 def sonar(browser, url, folder):
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     page.goto(f"{url}/sessions/new")
-    page.get_by_label("Login").fill("admin")
+    page.locator("input:not([type=password]):not([type=hidden])").first.fill("admin")
     page.locator("input[type=password]").fill(os.environ["SONAR_PASSWORD"])
-    page.get_by_role("button", name="Log in").click()
+    page.locator("input[type=password]").press("Enter")
     page.wait_for_url(lambda address: "sessions" not in address)
     pages = {
         "sonar-overview": "dashboard?id=hackfusion&codeScope=overall",

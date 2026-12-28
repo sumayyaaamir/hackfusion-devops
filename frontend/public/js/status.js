@@ -25,7 +25,7 @@ async function refresh() {
     upOrDown("backend", true);
     upOrDown("database", status.database === "up");
     set("served-by", status.served_by);
-    set("version", status.version);
+    set("version", status.version.slice(0, 7));
     set("uptime", duration(status.uptime_seconds));
   } catch {
     upOrDown("backend", false);

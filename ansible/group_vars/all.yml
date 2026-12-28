@@ -1,0 +1,12 @@
+registry: ghcr.io/sumayyaaamir/hackfusion-devops
+image_tag: main
+app_dir: /opt/hackfusion
+monitoring_dir: /opt/monitoring
+repo_root: "{{ playbook_dir }}/.."
+
+# Generated on first use and kept on the control machine only (ignored by Git).
+credentials: "{{ playbook_dir }}/credentials"
+db_password: "{{ lookup('password', credentials ~ '/db_password length=32 chars=ascii_letters,digits') }}"
+secret_key: "{{ lookup('password', credentials ~ '/secret_key length=48 chars=ascii_letters,digits') }}"
+admin_password: "{{ lookup('password', credentials ~ '/admin_password length=16 chars=ascii_letters,digits') }}"
+grafana_password: "{{ lookup('password', credentials ~ '/grafana_password length=16 chars=ascii_letters,digits') }}"

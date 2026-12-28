@@ -1,0 +1,34 @@
+- name: Copy the monitoring stack
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/monitoring/"
+    dest: "{{ monitoring_dir }}/"
+    mode: preserve
+    directory_mode: "0755"
+
+- name: Point Prometheus at the application server
+  ansible.builtin.template:
+    src: targets.yml.j2
+    dest: "{{ monitoring_dir }}/prometheus/targets/app.yml"
+    mode: "0644"
+
+- name: Write the Grafana password
+  ansible.builtin.copy:
+    content: "GRAFANA_PASSWORD={{ grafana_password }}\n"
+    dest: "{{ monitoring_dir }}/.env"
+    mode: "0600"
+  no_log: true
+
+- name: Start Prometheus and Grafana
+  ansible.builtin.command:
+    cmd: docker compose up --detach
+    chdir: "{{ monitoring_dir }}"
+  register: monitoring_result
+  changed_when: "'Started' in monitoring_result.stderr"
+
+- name: Wait until Grafana answers
+  ansible.builtin.uri:
+    url: http://127.0.0.1:3000/api/health
+  register: monitoring_health
+  until: monitoring_health.status == 200
+  retries: 40
+  delay: 5

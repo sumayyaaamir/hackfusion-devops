@@ -1,0 +1,19 @@
+- name: Prepare every server
+  hosts: all
+  become: true
+  roles:
+    - common
+    - docker
+
+- name: Deploy the application
+  hosts: app
+  become: true
+  roles:
+    - app
+    - exporters
+
+- name: Deploy monitoring on its own server
+  hosts: monitoring
+  become: true
+  roles:
+    - monitoring

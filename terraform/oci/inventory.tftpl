@@ -1,0 +1,9 @@
+[app]
+app-server ansible_host=${servers["app"].public_ip} private_ip=${servers["app"].private_ip}
+
+[monitoring]
+monitoring-server ansible_host=${servers["monitoring"].public_ip} private_ip=${servers["monitoring"].private_ip}
+
+[all:vars]
+ansible_user=ubuntu
+ansible_python_interpreter=/usr/bin/python3
